@@ -352,7 +352,6 @@ async function main(): Promise<void> {
     }
 
     await grpcServer.start();
-    logger.info(`gRPC server started on port ${config.server.grpcPort}`);
 
     // Bind the Armor listener after the control-plane HTTP server so a
     // COMPUTE_LISTENER_PORT that matches HTTP_PORT cannot steal the port and

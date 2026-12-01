@@ -45,7 +45,13 @@ describe('extractRoutesForService', () => {
     ).toEqual(['StreamingPull']);
     expect(pubsub.grpc.map(method => method.rpc)).toContain('Publish');
 
-    expect(secrets.grpc.map(method => method.rpc).sort()).toEqual(['CreateSecret', 'GetSecret']);
+    expect(secrets.grpc.map(method => method.rpc).sort()).toEqual([
+      'AccessSecretVersion',
+      'AddSecretVersion',
+      'CreateSecret',
+      'GetSecret',
+      'GetSecretVersion',
+    ]);
   });
 
   test('throws when a registry service has no route extractor', async () => {

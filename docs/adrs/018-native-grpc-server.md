@@ -36,7 +36,14 @@ natively.
 - IAM methods (`GetIamPolicy`, `SetIamPolicy`, `TestIamPermissions`) are registered as
   `UNIMPLEMENTED` stubs because they are part of the `google.cloud.tasks.v2.CloudTasks`
   service proto and client libraries may call them.
-- No TLS. Insecure credentials, localhost only.
+- No TLS. Insecure credentials. The server listens on all IPv4 interfaces (`0.0.0.0`), like
+  the REST server, so a port published from a container is reachable from the host.
+  Loopback would not work there: it is private to the container.
+- There is no bind-address setting. The REST server already serves the same unauthenticated
+  APIs on every interface, so gRPC exposes no new data. It is still a separate port, so it
+  needs its own network controls: a firewall rule that restricts 8765 does not restrict 8766.
+  This differs from the Cloud Armor evaluation server (ADR-012), which defaults to loopback.
+  Publish 8766 only on a trusted local or CI machine.
 
 ## Rationale
 
@@ -62,8 +69,13 @@ natively.
 
 ## Consequences
 
-- A second port is opened when the emulator starts. Users who firewall loopback ports need
-  to allow 8766 (or whatever `grpcPort` is configured to).
+- A second port is opened when the emulator starts, on all IPv4 interfaces. For local
+  development, publish it host-only with `docker run -p 127.0.0.1:8766:8766`. A plain
+  `-p 8766:8766` publishes it on every host address. Docker routes published ports through
+  its own `FORWARD` rules, so host firewall rules such as UFW's `INPUT` chain do not
+  restrict them.
+- Outside Docker, users who firewall ports need to allow 8766 (or whatever `grpcPort` is
+  configured to).
 - Cloud Tasks client library tests can run without `fallback: 'rest'`, exercising the real
   gRPC code path.
 - Pub/Sub, Scheduler, and other services that want a gRPC surface must add
