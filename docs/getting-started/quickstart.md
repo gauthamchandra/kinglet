@@ -5,6 +5,7 @@
 ```bash
 docker run -d \
   -p 8765:8765 \
+  -p 127.0.0.1:8766:8766 \
   -p 8787:8787 \
   --name kinglet \
   ghcr.io/gauthamchandra/kinglet:latest
@@ -16,6 +17,11 @@ Verify it's running:
 curl http://localhost:8765/health
 # {"status":"ok","kingletCloudArmorEvaluationServer":{"started":true,"port":8787,"bind":"0.0.0.0"}}
 ```
+
+Port `8766` is the gRPC endpoint the Pub/Sub and Cloud Tasks client libraries use (for
+example `PUBSUB_EMULATOR_HOST=localhost:8766`). Like `8765`, it is unauthenticated, so the
+examples publish it on `127.0.0.1` only. Local clients still reach it at `localhost:8766`.
+Drop the `127.0.0.1:` prefix only on a trusted local or CI network.
 
 Port `8787` is the Cloud Armor evaluation server (unauthenticated). See
 [Testing Cloud Armor policies](cloud-armor.md). Omit `-p 8787:8787` if you only
@@ -29,6 +35,10 @@ services:
     image: ghcr.io/gauthamchandra/kinglet:latest
     ports:
       - "8765:8765"
+      # gRPC endpoint for the Pub/Sub and Cloud Tasks client libraries
+      # (PUBSUB_EMULATOR_HOST=localhost:8766). Unauthenticated, like 8765, so it is
+      # published on loopback only.
+      - "127.0.0.1:8766:8766"
       # Cloud Armor evaluation server (on with ENABLE_COMPUTE, default true).
       # Unauthenticated. The image binds 0.0.0.0:8787 so this publish reaches it.
       # Omit if you only need the control plane.

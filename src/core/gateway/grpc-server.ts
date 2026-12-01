@@ -7,6 +7,8 @@ import * as protoLoader from '@grpc/proto-loader';
 import type { Config } from '@/config/schema.ts';
 import type { Logger } from '@/shared/utils/logger.ts';
 
+const BIND_HOST = '0.0.0.0';
+
 export interface GrpcServiceDefinition {
   name: string;
   protoPath: string;
@@ -118,7 +120,7 @@ export class GrpcServer {
    */
   async start(): Promise<void> {
     return new Promise((resolve, reject) => {
-      const bindAddress = `127.0.0.1:${this.config.grpcPort}`;
+      const bindAddress = `${BIND_HOST}:${this.config.grpcPort}`;
 
       this.server.bindAsync(bindAddress, grpc.ServerCredentials.createInsecure(), (error, port) => {
         if (error) {
@@ -129,7 +131,7 @@ export class GrpcServer {
         }
 
         this.isRunning = true;
-        this.logger.info(`gRPC server started on port ${port}`);
+        this.logger.info(`gRPC server listening on ${BIND_HOST}:${port}`);
         resolve();
       });
     });

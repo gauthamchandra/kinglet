@@ -25,6 +25,7 @@ The project is named after the [golden-crowned kinglet](https://en.wikipedia.org
 ```bash
 docker run -d \
   -p 8765:8765 \
+  -p 127.0.0.1:8766:8766 \
   -p 8787:8787 \
   --name kinglet \
   ghcr.io/gauthamchandra/kinglet:latest

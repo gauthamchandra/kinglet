@@ -2,7 +2,7 @@
  * Unit tests for gRPC Server implementation
  */
 
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
+import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test';
 import * as grpc from '@grpc/grpc-js';
 import { Logger } from '@/shared/utils/logger.ts';
 import { GrpcServer, type GrpcServiceDefinition } from './grpc-server.ts';
@@ -318,6 +318,19 @@ describe('GrpcServer', () => {
         expect(server.getStatus()).toBe(true);
       } finally {
         await server.stop();
+      }
+    });
+
+    test('should bind to the 0.0.0.0 wildcard address instead of loopback', async () => {
+      const bindAsyncSpy = spyOn(grpc.Server.prototype, 'bindAsync');
+
+      try {
+        await grpcServer.start();
+
+        expect(bindAsyncSpy).toHaveBeenCalledTimes(1);
+        expect(bindAsyncSpy.mock.calls[0]?.[0]).toBe('0.0.0.0:0');
+      } finally {
+        bindAsyncSpy.mockRestore();
       }
     });
   });

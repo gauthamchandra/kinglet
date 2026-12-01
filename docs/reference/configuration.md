@@ -7,7 +7,7 @@ All configuration is via environment variables. Defaults are shown below.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `PORT` or `HTTP_PORT` | `8765` | HTTP server port |
-| `GRPC_PORT` | `8766` | gRPC server port |
+| `GRPC_PORT` | `8766` | gRPC server port. Listens on all IPv4 interfaces (`0.0.0.0`) |
 | `MAX_CONNECTIONS` | `100` | Maximum concurrent connections |
 
 ## Storage
