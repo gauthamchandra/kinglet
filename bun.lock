@@ -22,7 +22,7 @@
         "@google-cloud/memorystore": "0.9.0",
         "@google-cloud/network-security": "3.6.0",
         "@google-cloud/pubsub": "^5.3.0",
-        "@google-cloud/scheduler": "^5.3.1",
+        "@google-cloud/scheduler": "^5.4.0",
         "@google-cloud/secret-manager": "^7.2.0",
         "@google-cloud/storage": "^7.19.0",
         "@google-cloud/tasks": "^6.3.0",
@@ -121,7 +121,7 @@
 
     "@google-cloud/pubsub": ["@google-cloud/pubsub@5.3.0", "", { "dependencies": { "@google-cloud/paginator": "^6.0.0", "@google-cloud/precise-date": "^5.0.0", "@google-cloud/projectify": "^5.0.0", "@google-cloud/promisify": "^5.0.0", "@opentelemetry/api": "~1.9.0", "@opentelemetry/core": "^1.30.1", "@opentelemetry/semantic-conventions": "~1.39.0", "arrify": "^2.0.0", "extend": "^3.0.2", "google-auth-library": "^10.5.0", "google-gax": "^5.0.5", "heap-js": "^2.6.0", "is-stream-ended": "^0.1.4", "lodash.snakecase": "^4.1.1", "p-defer": "^3.0.0" } }, "sha512-hyUoE85Rj3rRUVk3VU+Selp4MorBwEzsQEqAj6+SE+WabR9LIFitYS6A4R+PyiwVaRk/tggGD8p7bNiIY5sk4w=="],
 
-    "@google-cloud/scheduler": ["@google-cloud/scheduler@5.3.1", "", { "dependencies": { "google-gax": "^5.0.0" } }, "sha512-EGPTRRjMO4F/52HPVPVmcP4EUaONnISXo6VJP75QOQw9cMhg+yiruj8zb0BM4iUIY8+vOwlFv/VCHqrZ8gj6bw=="],
+    "@google-cloud/scheduler": ["@google-cloud/scheduler@5.4.0", "", { "dependencies": { "google-gax": "^5.0.0" } }, "sha512-SCLvYOSiykZXvznyIToDcs7NF3kZDKpO7DMakXWBV5E8VqDVmkBD8GJ50/4zQeI3SsMmMLqrWzGUJ4e5vpvc2A=="],
 
     "@google-cloud/secret-manager": ["@google-cloud/secret-manager@7.2.0", "", { "dependencies": { "google-gax": "^6.5.0" } }, "sha512-SQ/e9mo7Pl5QpFIn3GOa8K/PhS+3HgQnlWpMZbaE1UiZBa42AFB+EqxWQZOljv0kNwemo/PWiesAh8TywU9uVw=="],
 
