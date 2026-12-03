@@ -57,7 +57,7 @@
     "@commitlint/cli": "^20.0.0",
     "@commitlint/config-conventional": "^20.0.0",
     "@google-cloud/alloydb": "3.5.0",
-    "@google-cloud/kms": "^5.5.0",
+    "@google-cloud/kms": "^5.7.0",
     "@google-cloud/memorystore": "0.14.0",
     "@google-cloud/network-security": "3.6.0",
     "@google-cloud/pubsub": "^5.3.0",
