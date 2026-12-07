@@ -54,8 +54,8 @@
   "license": "Apache-2.0",
   "devDependencies": {
     "@biomejs/biome": "^2.4.6",
-    "@commitlint/cli": "^20.0.0",
-    "@commitlint/config-conventional": "^20.0.0",
+    "@commitlint/cli": "^20.5.3",
+    "@commitlint/config-conventional": "^20.5.3",
     "@google-cloud/alloydb": "3.5.0",
     "@google-cloud/kms": "^5.7.0",
     "@google-cloud/memorystore": "0.14.0",
