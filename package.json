@@ -53,7 +53,7 @@
   "author": "Gautham Chandra",
   "license": "Apache-2.0",
   "devDependencies": {
-    "@biomejs/biome": "^2.4.6",
+    "@biomejs/biome": "^2.6.11",
     "@commitlint/cli": "^20.0.0",
     "@commitlint/config-conventional": "^20.0.0",
     "@google-cloud/alloydb": "3.5.0",
