@@ -5,7 +5,7 @@
 **Status:** Implemented
 **API version:** v1
 **Data plane:** Real Postgres 18 server
-**Endpoint coverage:** 20/85 (24%)
+**Endpoint coverage:** 20/92 (22%)
 
 Instance, database, and user admin API — PostgreSQL only; instances expose a real Postgres endpoint.
 
@@ -51,6 +51,9 @@ Instance, database, and user admin API — PostgreSQL only; instances expose a r
 - `POST` `v1/projects/{project}/instances/{instance}:generateEphemeralCert` — `connect.generateEphemeralCert`
 - `GET` `v1/projects/{project}/instances/{instance}/connectSettings` — `connect.get`
 - `GET` `v1/locations/{location}/dns/{dnsName}:resolveConnectSettings` — `connect.resolve`
+- `DELETE` `v1/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}` — `customerManagedCertificates.delete`
+- `GET` `v1/projects/{project}/instances/{instance}/customerManagedCertificates` — `customerManagedCertificates.list`
+- `PATCH` `v1/projects/{project}/instances/{instance}/customerManagedCertificates/{certificateBundle}` — `customerManagedCertificates.update`
 - `GET` `v1/flags` — `flags.list`
 - `GET` `v1/projects/{project}/instances/{instance}/listEntraIdCertificates` — `instances.ListEntraIdCertificates`
 - `GET` `v1/projects/{project}/instances/{instance}/listServerCertificates` — `instances.ListServerCertificates`
@@ -64,6 +67,7 @@ Instance, database, and user admin API — PostgreSQL only; instances expose a r
 - `POST` `v1/projects/{project}/instances/{instance}/demote` — `instances.demote`
 - `POST` `v1/projects/{project}/instances/{instance}/demoteMaster` — `instances.demoteMaster`
 - `POST` `v1/projects/{project}/instances/{instance}/executeSql` — `instances.executeSql`
+- `POST` `v1/projects/{project}/instances/{instance}/executeSqlReadOnly` — `instances.executeSqlReadOnly`
 - `POST` `v1/projects/{project}/instances/{instance}/export` — `instances.export`
 - `POST` `v1/projects/{project}/instances/{instance}/failover` — `instances.failover`
 - `POST` `v1/projects/{project}/instances/{instance}/import` — `instances.import`
@@ -76,7 +80,9 @@ Instance, database, and user admin API — PostgreSQL only; instances expose a r
 - `POST` `v1/projects/{project}/instances/{instance}/resetSslConfig` — `instances.resetSslConfig`
 - `POST` `v1/projects/{project}/instances/{instance}/restoreBackup` — `instances.restoreBackup`
 - `POST` `v1/projects/{project}/instances/{instance}/rotateServerCa` — `instances.rotateServerCa`
+- `POST` `v1/projects/{project}/instances/{instance}:start` — `instances.start`
 - `POST` `v1/projects/{project}/instances/{instance}/startReplica` — `instances.startReplica`
+- `POST` `v1/projects/{project}/instances/{instance}:stop` — `instances.stop`
 - `POST` `v1/projects/{project}/instances/{instance}/stopReplica` — `instances.stopReplica`
 - `POST` `v1/projects/{project}/instances/{instance}/switchover` — `instances.switchover`
 - `POST` `v1/projects/{project}/instances/{instance}/truncateLog` — `instances.truncateLog`
@@ -84,6 +90,7 @@ Instance, database, and user admin API — PostgreSQL only; instances expose a r
 - `GET` `v1/projects/{project}/instances/{instance}/getDiskShrinkConfig` — `projects.instances.getDiskShrinkConfig`
 - `GET` `v1/projects/{project}/instances/{instance}/getLatestRecoveryTime` — `projects.instances.getLatestRecoveryTime`
 - `POST` `v1/projects/{project}/instances/{instance}/performDiskShrink` — `projects.instances.performDiskShrink`
+- `POST` `v1/projects/{project}/instances/{instance}:reconcileNetworking` — `projects.instances.reconcileNetworking`
 - `POST` `v1/projects/{project}/instances/{instance}/rescheduleMaintenance` — `projects.instances.rescheduleMaintenance`
 - `POST` `v1/projects/{project}/instances/{instance}/resetReplicaSize` — `projects.instances.resetReplicaSize`
 - `POST` `v1/projects/{project}/instances/{instance}/startExternalSync` — `projects.instances.startExternalSync`
